@@ -1,0 +1,149 @@
+:root {
+  color-scheme: light;
+  font-family: "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
+  color: #4b302e;
+  background: #fffaf0;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 12%, #fffdf7, #fff7e9);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.story {
+  display: grid;
+  grid-template-areas: "stage" "letter";
+  align-content: center;
+  align-items: center;
+  gap: clamp(12px, 3vw, 36px);
+  width: min(100%, 69rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: clamp(16px, 4vw, 44px);
+}
+
+.stage {
+  grid-area: stage;
+  position: relative;
+  width: min(100%, 34rem);
+  margin-inline: auto;
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.start {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1.3rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  background: transparent;
+  color: #a5284c;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.start:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.heart {
+  color: #be1a25;
+  font: 5.5rem / 0.95 Georgia, serif;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+.letter {
+  grid-area: letter;
+  width: min(100%, 32rem);
+  margin-inline: auto;
+  font-size: clamp(0.94rem, 1.5vw, 1.08rem);
+  line-height: 1.65;
+}
+
+.letter p {
+  margin: 0 0 0.9rem;
+}
+
+.say {
+  display: block;
+}
+
+.unwritten {
+  visibility: hidden;
+}
+
+.signature {
+  color: #874358;
+}
+
+.clock-box {
+  padding-top: 0.85rem;
+  border-top: 1px solid #e7cbc4;
+}
+
+.clock-box p {
+  margin-bottom: 0.2rem;
+}
+
+.clock-box a {
+  color: #952749;
+  text-underline-offset: 0.16em;
+}
+
+.clock {
+  color: #a5284c;
+  font-size: clamp(1.05rem, 2.15vw, 1.45rem);
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 50rem) {
+  .story {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "letter stage";
+  }
+
+  .stage {
+    transition: transform 650ms ease;
+  }
+
+  .story:not(.is-open) .stage {
+    transform: translateX(calc(-50% - clamp(6px, 1.5vw, 18px)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart {
+    animation: none;
+  }
+
+  .stage {
+    transition: none;
+  }
+}
